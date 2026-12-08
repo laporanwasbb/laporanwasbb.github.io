@@ -328,6 +328,44 @@ details.card summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-i
   .bulk{bottom:8px}
   .menu{min-width:200px}
 }
+
+/* ---------- validasi angka ---------- */
+.kgline{margin-top:8px;font-size:12.5px;font-weight:600;color:#1663B8}
+.kgline.besar{color:#B42318}
+.pbeda.blok{color:#B42318;font-weight:600}
+/* ---------- tombol foto dokumen ---------- */
+.uplrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn.foto{min-height:40px;padding:0 14px;font-size:13px}
+.fpages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:46vh;overflow:auto}
+.fpage{border:1px solid var(--line2);border-radius:12px;padding:8px;background:#F7FAFF;display:flex;flex-direction:column;gap:6px}
+.fpage canvas{width:100%;height:auto;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.fpage .fbar{display:flex;gap:6px;justify-content:space-between}
+.fpage .fbar button{all:unset;cursor:pointer;flex:1;text-align:center;font-size:12px;font-weight:600;color:#1677D2;border:1px solid var(--line2);border-radius:8px;padding:6px 0;background:#fff}
+.fpage .fbar button.del{color:#C62828}
+.fcrop{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:11.5px}
+.fcrop label{font-size:11.5px;gap:2px}.fcrop input{height:auto;padding:0}
+/* ---------- dasbor pimpinan ---------- */
+.dkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.dkpi .stat{cursor:default}
+.wbar{display:flex;gap:8px;flex-wrap:wrap}
+.wchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-weight:700;font-size:13px}
+.w-HIJAU{background:#E6F6EE;color:#0E8A63}.w-KUNING{background:#FFF4DC;color:#9A5B00}.w-MERAH{background:#FDE8E8;color:#C62828}
+.wdot{display:inline-block;width:12px;height:12px;border-radius:99px;flex:none}
+.wdot.HIJAU{background:#16A34A}.wdot.KUNING{background:#F59E0B}.wdot.MERAH{background:#EF4444}
+.dtbl td{white-space:normal}
+.dtbl td.alasan{font-size:12px;color:#37506E;min-width:200px}
+.dsec summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;font-weight:600}
+.dsec summary::-webkit-details-marker{display:none}
+.walist{display:flex;flex-direction:column;gap:10px}
+.waitem{border:1px solid var(--line);border-radius:14px;padding:12px;background:#F8FBFF;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.waitem pre{white-space:pre-wrap;font:inherit;font-size:12.5px;margin:6px 0 0;color:#1E3550;max-height:7.5em;overflow:auto}
+.waitem .wact{display:flex;flex-direction:column;gap:6px;min-width:190px}
+.waitem .wact input{height:38px;font-size:13px}
+.waitem .wact .btn{min-height:38px;padding:0 12px;font-size:13px}
+.btn.wa{background:#25D366;color:#fff}
+@media(max-width:700px){.waitem{grid-template-columns:1fr}.waitem .wact{min-width:0}}
+.lapbar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.lapbar label{min-width:150px}
 </style>
 </head>
 <body>
@@ -360,6 +398,7 @@ details.card summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-i
     <div class="lsec"><b>Pilih BNNP</b><span id="bnnpCount"></span></div>
     <div id="bnnpList" class="blist"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     <button class="bnnp rekapbtn" id="toRekap"><span class="bno" style="background:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></span><span class="bnm">Rekap Nasional<small>Direktorat Wastahti · lihat semua BNNP</small></span><span class="barr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <button class="bnnp rekapbtn" id="toDasbor" style="background:linear-gradient(135deg,#0B2542,#1A3E6B);color:#fff;border-color:transparent"><span class="bno" style="background:rgba(255,255,255,.18);color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="bnm">Dasbor Pimpinan<small style="color:rgba(255,255,255,.8)">Kepatuhan 34 BNNP · terkunci password</small></span><span class="barr" aria-hidden="true" style="background:rgba(255,255,255,.18);color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
   </div>
 </div>
 
@@ -464,6 +503,7 @@ details.card summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-i
       <div class="upl" style="margin-top:12px">
         <label>Berita acara penitipan barang bukti * <span class="muted" style="font-weight:500">(PDF / JPG, maks. 5 MB)</span>
           <input type="file" id="fBaTitip" accept="application/pdf,image/jpeg,image/png"></label>
+        <div class="uplrow"><button type="button" class="btn sec foto" data-foto="fBaTitip">📷 Foto dokumen dengan kamera HP</button><span class="muted">atau pilih berkas di atas</span></div>
         <div class="muted" id="fBaTitipInfo"></div>
       </div>
 
@@ -500,8 +540,8 @@ details.card summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-i
               <label id="pKejNamaWrap" class="hide">Nama Kejaksaan Negeri *<input id="pKejNama" placeholder="contoh: Kejaksaan Negeri Ternate"></label>
             </div>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:12px">
-              <div class="upl"><label>Upload TAP status Kejaksaan * <span class="muted" style="font-weight:500">(PDF / JPG)</span><input type="file" id="pTap" accept="application/pdf,image/jpeg,image/png"></label><div class="muted" id="pTapInfo"></div></div>
-              <div class="upl"><label>Upload berita acara pemusnahan * <span class="muted" style="font-weight:500">(PDF / JPG)</span><input type="file" id="pBa" accept="application/pdf,image/jpeg,image/png"></label><div class="muted" id="pBaInfo"></div></div>
+              <div class="upl"><label>Upload TAP status Kejaksaan * <span class="muted" style="font-weight:500">(PDF / JPG)</span><input type="file" id="pTap" accept="application/pdf,image/jpeg,image/png"></label><div class="uplrow"><button type="button" class="btn sec foto" data-foto="pTap">📷 Foto dokumen</button></div><div class="muted" id="pTapInfo"></div></div>
+              <div class="upl"><label>Upload berita acara pemusnahan * <span class="muted" style="font-weight:500">(PDF / JPG)</span><input type="file" id="pBa" accept="application/pdf,image/jpeg,image/png"></label><div class="uplrow"><button type="button" class="btn sec foto" data-foto="pBa">📷 Foto dokumen</button></div><div class="muted" id="pBaInfo"></div></div>
             </div>
           </div>
 
@@ -529,6 +569,7 @@ details.card summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-i
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <input id="dCari" placeholder="Cari nomor LKN, penyidik, jenis BB…" aria-label="Cari LKN" style="width:280px;max-width:100%">
             <button class="btn sec" id="unduh">Unduh CSV</button>
+            <button class="btn sec" id="lapBulanBtn">Laporan bulanan (PDF)</button>
           </div>
         </div>
         <div class="chips" id="chips" role="group" aria-label="Filter status"></div>
@@ -693,6 +734,75 @@ details.card summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-i
   </div>
 </div>
 
+
+<!-- modal password dasbor -->
+<div id="mDasbor" class="overlay hide" role="dialog" aria-modal="true" aria-labelledby="mDasborJ">
+  <div class="modal">
+    <h2 id="mDasborJ">Dasbor Pimpinan</h2>
+    <p class="muted" style="margin:0">Halaman ini khusus pimpinan. Masukkan password.</p>
+    <label>Password *<input id="dPw" type="password" autocomplete="current-password"></label>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" id="dBatal">Batal</button><button class="btn pri" id="dOk">Buka dasbor</button></div>
+  </div>
+</div>
+
+<!-- modal laporan bulanan (operator BNNP) -->
+<div id="mBulan" class="overlay hide" role="dialog" aria-modal="true" aria-labelledby="mBulanJ">
+  <div class="modal">
+    <h2 id="mBulanJ">Laporan Bulanan (PDF)</h2>
+    <p class="muted" style="margin:0">Laporan resmi berkop BNN: penerimaan, pemusnahan, dan saldo barang bukti per akhir bulan, dengan kolom tanda tangan Kepala BNNP dan Kasi Wastahti.</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr"><label>Bulan<select id="blBulan"></select></label><label>Tahun<select id="blTahun"></select></label></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" id="blBatal">Batal</button><button class="btn pri" id="blOk">Unduh PDF</button></div>
+  </div>
+</div>
+
+<!-- modal foto dokumen -->
+<div id="mFoto" class="overlay sheet hide" role="dialog" aria-modal="true" aria-labelledby="fJ">
+  <div class="modal jmodal" style="max-width:760px!important">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="fJ">Foto dokumen</h2><button class="btn sec" id="fTutup" style="min-height:38px">Batal</button></div>
+    <p class="muted" style="margin:0" id="fKet">Foto setiap halaman dokumen. Halaman akan digabung menjadi satu PDF.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <label class="btn pri" style="cursor:pointer">📷 Foto halaman<input type="file" id="fKamera" accept="image/*" capture="environment" style="display:none"></label>
+      <label class="btn sec" style="cursor:pointer">🖼 Pilih dari galeri<input type="file" id="fGaleri" accept="image/*" multiple style="display:none"></label>
+      <label class="rad" style="margin-left:auto"><input type="checkbox" id="fTajam" checked> Pertajam tulisan</label>
+    </div>
+    <div class="fpages" id="fPages"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="muted" id="fInfo">Belum ada halaman.</span><button class="btn pri" id="fSelesai" disabled>Selesai, jadikan PDF</button></div>
+  </div>
+</div>
+
+<!-- ======================= DASBOR PIMPINAN ======================= -->
+<div id="v-dasbor" class="hide">
+  <div class="rtop">
+    <div style="display:flex;align-items:center;gap:12px"><img class="logo-bnn blogo-img" alt="Logo BNN"><div><b>Dasbor Pimpinan</b><small id="dInfo">Sistem Informasi Pengelolaan Barang Bukti</small></div></div>
+    <div style="display:flex;gap:8px"><button class="btn sec" id="dSegar">Segarkan</button><button class="btn sec" id="dKeluar">← Keluar</button></div>
+  </div>
+  <div class="page">
+    <div id="dMuat" class="card"><b>Memuat dasbor…</b><p class="muted" style="margin:6px 0 12px">Menghitung kepatuhan 34 BNNP.</p><div class="skel"></div><div class="skel"></div></div>
+    <div id="dIsi" class="hide" style="display:flex;flex-direction:column;gap:18px">
+      <div class="wbar" id="dWarna"></div>
+      <div class="dkpi" id="dKpi"></div>
+      <section class="card" style="padding:0;overflow:hidden">
+        <div style="padding:18px 20px 10px"><h2>Peringkat kepatuhan BNNP</h2><p class="muted" style="margin:4px 0 0">🔴 belum ada data / belum pernah input di aplikasi / ada LKN lewat <span class="dHari"></span> hari · 🟡 ada data perlu dilengkapi, berkas belum diunggah, atau angka perlu dicek · 🟢 lengkap dan tepat waktu</p></div>
+        <div class="tbl"><table class="dtbl"><thead><tr><th class="n" style="text-align:center">No</th><th>BNNP</th><th class="n">LKN</th><th>Terakhir input</th><th class="n">Lewat <span class="dHari"></span> hari</th><th class="n">Perlu dilengkapi</th><th class="n">Berkas kurang</th><th class="n">Angka dicek</th><th>Keterangan</th></tr></thead><tbody id="dsBody"></tbody></table></div>
+      </section>
+      <details class="card dsec" id="dsTindak"><summary>LKN lewat <span class="dHari"></span> hari belum diupdate pemusnahannya <span class="pill bad" id="dnTindak">0</span></summary><div class="tbl" style="margin-top:12px"><table><thead><tr><th>No</th><th>BNNP</th><th>Nomor LKN</th><th class="n">Hari</th><th>Sisa BB</th></tr></thead><tbody id="dTindak"></tbody></table></div></details>
+      <details class="card dsec" id="dsBerkas"><summary>Berkas BA / TAP belum diunggah <span class="pill warn" id="dnBerkas">0</span></summary><div class="tbl" style="margin-top:12px"><table><thead><tr><th>No</th><th>BNNP</th><th>Nomor LKN</th><th>Belum diunggah</th></tr></thead><tbody id="dBerkas"></tbody></table></div></details>
+      <details class="card dsec" id="dsJanggal"><summary>Angka perlu dicek <span class="pill bad" id="dnJanggal">0</span></summary><div class="tbl" style="margin-top:12px"><table><thead><tr><th>No</th><th>BNNP</th><th>Nomor LKN</th><th>Jenis</th><th>Catatan</th></tr></thead><tbody id="dJanggal"></tbody></table></div></details>
+      <section class="card">
+        <h2>Laporan bulanan resmi (PDF)</h2>
+        <p class="muted" style="margin:4px 0 12px">Berkop BNN dan siap diparaf. Nasional: kolom tanda tangan Direktur Wastahti. Per BNNP: Kepala BNNP dan Kasi Wastahti.</p>
+        <div class="lapbar"><label>Cakupan<select id="dlCak"></select></label><label>Bulan<select id="dlBulan"></select></label><label>Tahun<select id="dlTahun"></select></label><button class="btn pri" id="dlOk">Unduh PDF</button></div>
+      </section>
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-end"><div><h2>Pengingat WA hari Senin</h2><p class="muted" style="margin:4px 0 0">Pesan sudah tersusun per BNNP. Klik <b>Kirim WA</b>, WhatsApp terbuka dengan pesan siap kirim, lalu tekan kirim. Isi nomor WA Kasi Wastahti sekali, otomatis tersimpan.</p></div>
+          <div class="chips" id="waFilter"></div></div>
+        <div class="walist" id="waList" style="margin-top:12px"></div>
+      </section>
+      <p class="muted" id="dDibuat"></p>
+    </div>
+  </div>
+</div>
+
 <div id="bulkBar" class="bulk hide" role="region" aria-label="Aksi untuk LKN terpilih">
   <div style="display:flex;align-items:center;gap:10px"><span class="bulkn" id="bulkN">0</span><b id="bulkT">LKN dipilih</b></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -745,9 +855,9 @@ function call(fn, arg) {
 function auth(extra) { var o = { bnnp: S.bnnp, kode: S.kode, operator: S.operator }; for (var k in extra) o[k] = extra[k]; return o; }
 function toast(msg, good) { var t = $('toast'); t.textContent = msg; t.style.background = good ? 'linear-gradient(135deg,#0B6E66,#0A8F86)' : 'linear-gradient(135deg,#A3171C,#C62828)'; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 5500); }
 function err(e) { toast((e && e.message) || String(e)); }
-function view(v) { ['landing', 'work', 'rekap'].forEach(function (x) { $('v-' + x).classList.toggle('hide', x !== v); }); window.scrollTo(0, 0); if ($('bulkBar')) $('bulkBar').classList.toggle('hide', v !== 'work' || !Object.keys(S.pilih).length); }
+function view(v) { ['landing', 'work', 'rekap', 'dasbor'].forEach(function (x) { $('v-' + x).classList.toggle('hide', x !== v); }); window.scrollTo(0, 0); if ($('bulkBar')) $('bulkBar').classList.toggle('hide', v !== 'work' || !Object.keys(S.pilih).length); }
 function closeOnEsc(id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Escape') $(id).classList.add('hide'); }); }
-['mMasuk', 'mRekap', 'mLihat', 'mSusun', 'mTindak', 'mHapus', 'mJenis', 'mVideo'].forEach(closeOnEsc);
+['mMasuk', 'mRekap', 'mLihat', 'mSusun', 'mTindak', 'mHapus', 'mJenis', 'mVideo', 'mDasbor', 'mBulan', 'mFoto'].forEach(closeOnEsc);
 
 /* ======================= halaman depan ======================= */
 call('getBoot').then(function (b) {
@@ -1049,7 +1159,7 @@ function renderItems() {
       '<label>Disisihkan untuk uji laboratorium' + suf(inp('uji_lab', '0'), sat) + '</label>' +
       '<label>Dibawa untuk tahap II / pengadilan' + suf(inp('tahap2', '0'), sat) + '</label>' +
       '<label>Jumlah dititipkan ke Wastahti *' + suf(inp('dititip', 'isi manual', lebih ? 'err' : ''), sat) + '</label>' +
-      '</div>' +
+      '</div>' + '<div class="kgline' + (narBesar(it) ? ' besar' : '') + '" id="kgn' + i + '">' + kgLine(it) + '</div>' +
       (awal > 0 ? '<div class="calc' + (lebih ? ' bad' : kurang ? ' warnc' : '') + '">Perhitungan: ' + fmt(awal) + ' − ' + fmt(lab) + ' (uji lab) − ' + fmt(t2) + ' (tahap II)' + (lain ? ' − ' + fmt(lain) + ' (data lama)' : '') + ' = <b>' + fmt(hitung) + ' ' + esc(sat) + '</b> seharusnya dititipkan' +
         (lebih ? ' · <b>uji lab + tahap II + dititipkan melebihi jumlah awal</b>' : kurang ? ' · jumlah dititipkan berbeda ' + fmt(Math.abs(hitung - titip)) + ' ' + esc(sat) + ', mohon cek kembali' : adaTitip ? ' · ✓ sesuai' : '') + '</div>' : '') +
       '</div>';
@@ -1075,6 +1185,7 @@ function onField(e, rerender) {
   var it = S[k][t.dataset.i], f = t.dataset.f;
   if (f.indexOf('r:') === 0) { it.r = it.r || {}; it.r[f.slice(2)] = t.value; } else it[f] = t.value;
   if (t.dataset.f === 'satuan') it._satuanManual = true;
+  if (k === 'nar') { var kl = $('kgn' + t.dataset.i); if (kl) { kl.innerHTML = kgLine(it); kl.classList.toggle('besar', !!narBesar(it)); } }
   if (rerender) {
     setTimeout(function () {
       var a = document.activeElement, sel = a && a.dataset && a.dataset.k ? '[data-k="' + a.dataset.k + '"][data-i="' + a.dataset.i + '"][data-f="' + a.dataset.f + '"]' : null;
@@ -1202,6 +1313,13 @@ $('simpan').onclick = simpan;
 document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !$('v-work').classList.contains('hide')) { e.preventDefault(); if (TAB === 'musnah') $('pSimpan').click(); else simpan(); } });
 function simpan() {
   if (!checks()) { toast('Masih ada isian yang belum lengkap'); return; }
+  var peringatan = [];
+  S.nar.forEach(function (it, i) {
+    var nm = 'Narkotika ' + (i + 1) + ' (' + (namaJenis(it) || '-') + ')', bs = narBesar(it);
+    if (bs) peringatan.push('• ' + nm + ': ' + bs);
+    if (num(it.jumlah_awal) > 0 && String(it.dititip).trim() !== '' && num(it.dititip) === 0) peringatan.push('• ' + nm + ': jumlah dititipkan ke Wastahti 0 (seluruhnya untuk uji lab / tahap II?)');
+  });
+  if (peringatan.length && !confirm('Mohon cek kembali sebelum menyimpan:\n\n' + peringatan.join('\n') + '\n\nAngka sudah benar dan tetap simpan?')) return;
   var b = $('simpan'); b.disabled = true; b.textContent = 'Menyimpan…';
   var clean = function (arr) { return arr.map(function (x) { var o = {}; for (var k in x) if (k[0] !== '_' && k !== 'r') o[k] = x[k]; if (x.r) o.rincian = rincianDari(x); return o; }); };
   call('simpanLKN', auth({
@@ -1283,9 +1401,14 @@ function pRender() {
   document.querySelectorAll('.pitem').forEach(function (el) {
     var inp = el.querySelector('.pJml'), v = inp.value.trim(), t = +inp.dataset.titip, m = num(v), note = el.querySelector('.pbeda');
     var beda = v !== '' && !isNaN(m) && Math.abs(m - t) > 1e-9;
+    var blok = v !== '' && !isNaN(m) && m > 0 && (!(t > 0) || m > t + 1e-9);
     note.classList.toggle('hide', !beda);
+    note.classList.toggle('blok', blok);
     el.classList.toggle('wi', beda);
-    if (beda) note.innerHTML = '⚠ <b>Cek kembali data yang diinput.</b> Data pemusnahan (' + fmt(m) + ' ' + esc(inp.dataset.sat) + ') berbeda dengan data yang dititipkan ke Wastahti (' + fmt(t) + ' ' + esc(inp.dataset.sat) + ').';
+    el.dataset.blok = blok ? '1' : '';
+    var sat = inp.dataset.sat, kgT = kgTeks(m, sat);
+    if (blok) note.innerHTML = '⛔ <b>Tidak bisa disimpan.</b> ' + (!(t > 0) ? 'Jumlah dititipkan ke Wastahti tercatat 0. Perbaiki dulu data penerimaan (Aksi → Edit penerimaan) bila jumlah dititip salah.' : 'Jumlah dimusnahkan (' + fmt(m) + ' ' + esc(sat) + (kgT ? ' = ' + kgT : '') + ') melebihi jumlah yang dititipkan ke Wastahti (' + fmt(t) + ' ' + esc(sat) + ').');
+    else if (beda) note.innerHTML = '⚠ <b>Cek kembali data yang diinput.</b> Data pemusnahan (' + fmt(m) + ' ' + esc(sat) + (kgT ? ' = ' + kgT : '') + ') berbeda dengan data yang dititipkan ke Wastahti (' + fmt(t) + ' ' + esc(sat) + ').';
   });
   pChecks();
 }
@@ -1306,6 +1429,7 @@ function pChecks() {
     if (!jml.length) bad('Tidak ada BB narkotika');
     else if (jml.some(function (i) { return i.value.trim() === '' || isNaN(num(i.value)) || num(i.value) < 0; })) bad('Jumlah dimusnahkan');
     else if (!jml.some(function (i) { return num(i.value) > 0; })) bad('Jumlah dimusnahkan');
+    else if (document.querySelector('.pitem[data-blok="1"]')) bad('Jumlah dimusnahkan melebihi jumlah dititip');
     else c.push([1, 'Jumlah dimusnahkan']);
     var t = $('pTgl').value;
     if (!t || t > today() || t < L.tgl_lkn) bad('Tanggal musnah'); else c.push([1, 'Tanggal musnah']);
@@ -1322,6 +1446,10 @@ function pChecks() {
 $('pSimpan').onclick = function () {
   if (!pChecks()) { toast('Masih ada isian pemusnahan yang belum lengkap'); return; }
   var st = pStatus(), beda = document.querySelectorAll('.pbeda:not(.hide)').length;
+  if (st === 'MUSNAH') {
+    var besar = [].slice.call(document.querySelectorAll('.pitem')).map(function (el) { var inp = el.querySelector('.pJml'); var bs = batasCek(el.querySelector('.ih span').textContent, inp.dataset.sat, num(inp.value)); return bs ? '• ' + el.querySelector('.ih span').textContent + ': ' + bs : ''; }).filter(Boolean);
+    if (besar.length && !confirm('Angka ini sangat besar, mohon cek kembali:\n\n' + besar.join('\n') + '\n\nYakin angka sudah benar?')) return;
+  }
   if (st === 'MUSNAH' && beda && !confirm('Ada ' + beda + ' jumlah pemusnahan yang berbeda dengan jumlah yang dititipkan ke Wastahti.\n\nSudah dicek kembali dan tetap simpan?')) return;
   var b = this; b.disabled = true; b.textContent = 'Menyimpan…';
   var items = [].slice.call(document.querySelectorAll('.pitem')).map(function (el) { return { id: el.dataset.id, musnah: el.querySelector('.pJml').value }; });
@@ -1871,7 +1999,290 @@ function unduhRekap() {
     return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }).then(function (blob) { simpanBerkas(L.berkas + '.docx', blob, blob.type); });
   }).catch(err).then(selesai);
 }
+
+/* ======================= cegah salah ketik: batas angka wajar & konversi kg ======================= */
+var BATAS = { sabu: 50000, ganja: 200000, lain: 10000, ekstasiButir: 50000 }; // gram (kecuali ekstasi: butir)
+function keGram(n, sat) { var s = String(sat || '').toUpperCase(); return s === 'GRAM' ? n : (s === 'KILOGRAM' || s === 'KG') ? n * 1000 : null; }
+function kgTeks(n, sat) {
+  var g = keGram(n, sat); if (g === null || !(n > 0)) return '';
+  var s = String(sat || '').toUpperCase();
+  if (s === 'GRAM') return g >= 1000 ? fmt(g / 1000, 3) + ' kg' : '';
+  return fmt(g, 0) + ' gram';
+}
+/** pesan bila angka melebihi batas wajar, atau '' */
+function batasCek(jenis, sat, n) {
+  var j = String(jenis || '').toUpperCase(), s = String(sat || '').toUpperCase();
+  if (!(n > 0)) return '';
+  if (s === 'BUTIR') return /EKSTASI|MDMA/.test(j) && n > BATAS.ekstasiButir ? fmt(n) + ' butir, lebih dari ' + fmt(BATAS.ekstasiButir) + ' butir' : '';
+  var g = keGram(n, s); if (g === null) return '';
+  var b = /SABU/.test(j) ? BATAS.sabu : (/GANJA/.test(j) && !/SINTETIS/.test(j)) ? BATAS.ganja : BATAS.lain;
+  return g > b ? 'angka sangat besar: ' + fmt(g / 1000, 3) + ' kg (batas wajar ' + fmt(b / 1000, 0) + ' kg)' : '';
+}
+function narBesar(it) { var n = Math.max(num(it.jumlah_awal) || 0, num(it.dititip) || 0); return batasCek(namaJenis(it), it.satuan, n); }
+function kgLine(it) {
+  var sat = it.satuan, a = kgTeks(num(it.jumlah_awal), sat), d = kgTeks(num(it.dititip), sat), bs = narBesar(it);
+  var t = [];
+  if (a) t.push('jumlah awal = <b>' + a + '</b>');
+  if (d) t.push('dititipkan = <b>' + d + '</b>');
+  return (t.length ? 'Setara: ' + t.join(' · ') : '') + (bs ? (t.length ? '<br>' : '') + '⚠ ' + esc(bs) + '. Pastikan tidak salah ketik (kelebihan angka nol).' : '');
+}
+document.addEventListener('input', function (e) {
+  var inp = e.target.closest && e.target.closest('.pJml'); if (!inp) return;
+  var el = inp.closest('.pitem'), h = el.querySelector('.kgline');
+  if (!h) { h = document.createElement('div'); h.className = 'kgline'; inp.closest('label').after(h); }
+  var m = num(inp.value), kg = kgTeks(m, inp.dataset.sat), bs = batasCek(el.querySelector('.ih span').textContent, inp.dataset.sat, m);
+  h.innerHTML = (kg ? 'Setara <b>' + kg + '</b>' : '') + (bs ? (kg ? ' · ' : '') + '⚠ ' + esc(bs) : '');
+  h.classList.toggle('besar', !!bs);
+});
+
+/* ======================= pilihan bulan & tahun ======================= */
+function isiBulanTahun(selB, selT) {
+  var now = new Date(), y = now.getFullYear();
+  selB.innerHTML = BULAN.map(function (b, i) { return '<option value="' + (i + 1) + '">' + b + '</option>'; }).join('');
+  selT.innerHTML = [y, y - 1].map(function (t) { return '<option>' + t + '</option>'; }).join('');
+  selB.value = String(now.getMonth() + 1); selT.value = String(y);
+}
+function kodeBulan(selB, selT) { var b = +selB.value; return selT.value + '-' + (b < 10 ? '0' : '') + b; }
+function unduhBase64(r) {
+  var bin = atob(r.base64), arr = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([arr], { type: 'application/pdf' })); a.download = r.nama; document.body.appendChild(a); a.click(); a.remove();
+  toast('PDF diunduh: ' + r.nama, true);
+}
+
+/* ======================= laporan bulanan (operator BNNP) ======================= */
+$('lapBulanBtn').onclick = function () { isiBulanTahun($('blBulan'), $('blTahun')); $('mBulan').classList.remove('hide'); };
+$('blBatal').onclick = function () { $('mBulan').classList.add('hide'); };
+$('blOk').onclick = function () {
+  var b = this; b.disabled = true; b.textContent = 'Membuat PDF…';
+  call('laporanBulananPDF', auth({ bulan: kodeBulan($('blBulan'), $('blTahun')) })).then(function (r) { $('mBulan').classList.add('hide'); unduhBase64(r); })
+    .catch(err).then(function () { b.disabled = false; b.textContent = 'Unduh PDF'; });
+};
+
+/* ======================= foto dokumen dari kamera HP → PDF ======================= */
+var FOTO = { target: null, pages: [] };
+var FOTO_TARGET = {
+  fBaTitip: { judul: 'Foto berita acara penitipan', nama: 'BA-Penitipan', set: function (b) { S.baTitip = b; $('fBaTitip').value = ''; $('fBaTitipInfo').innerHTML = infoFoto(b); checks(); } },
+  pTap: { judul: 'Foto TAP status Kejaksaan', nama: 'TAP-Kejaksaan', set: function (b) { P.tap = b; $('pTap').value = ''; $('pTapInfo').innerHTML = infoFoto(b); pChecks(); } },
+  pBa: { judul: 'Foto berita acara pemusnahan', nama: 'BA-Pemusnahan', set: function (b) { P.ba = b; $('pBa').value = ''; $('pBaInfo').innerHTML = infoFoto(b); pChecks(); } }
+};
+function infoFoto(b) { return '✓ ' + esc(b.nama) + ' (' + b.halaman + ' halaman, ' + fmt(b.kb, 0) + ' KB) dari foto kamera'; }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-foto]'); if (!b) return;
+  FOTO.target = b.dataset.foto; FOTO.pages = [];
+  $('fJ').textContent = FOTO_TARGET[FOTO.target].judul;
+  renderFoto(); $('mFoto').classList.remove('hide');
+});
+$('fTutup').onclick = function () { $('mFoto').classList.add('hide'); FOTO.pages = []; };
+$('fTajam').onchange = renderFoto;
+function bacaGambar(file) {
+  return new Promise(function (ok, no) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var mx = 1800, sc = Math.min(1, mx / Math.max(img.naturalWidth, img.naturalHeight));
+      var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      ok({ src: c, rot: 0, crop: { t: 0, b: 0, l: 0, r: 0 }, edit: false });
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); no(new Error('Foto tidak bisa dibaca. Coba foto ulang.')); };
+    img.src = url;
+  });
+}
+function tambahFoto(files) {
+  files = [].slice.call(files || []); if (!files.length) return;
+  $('fInfo').textContent = 'Memproses foto…';
+  Promise.all(files.map(bacaGambar)).then(function (arr) { FOTO.pages = FOTO.pages.concat(arr); renderFoto(); }).catch(err);
+}
+$('fKamera').addEventListener('change', function () { tambahFoto(this.files); this.value = ''; });
+$('fGaleri').addEventListener('change', function () { tambahFoto(this.files); this.value = ''; });
+/** gambar akhir satu halaman: diputar, dipotong, dipertajam */
+function olahHalaman(pg, maxSisi) {
+  var s = pg.src, cr = pg.crop;
+  var sx = Math.round(s.width * cr.l / 100), sy = Math.round(s.height * cr.t / 100);
+  var sw = Math.max(10, Math.round(s.width * (100 - cr.l - cr.r) / 100)), sh = Math.max(10, Math.round(s.height * (100 - cr.t - cr.b) / 100));
+  var sc = Math.min(1, (maxSisi || 1800) / Math.max(sw, sh)), w = Math.round(sw * sc), h = Math.round(sh * sc);
+  var putar = pg.rot % 180 !== 0, c = document.createElement('canvas');
+  c.width = putar ? h : w; c.height = putar ? w : h;
+  var x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.translate(c.width / 2, c.height / 2); x.rotate(pg.rot * Math.PI / 180);
+  x.drawImage(s, sx, sy, sw, sh, -w / 2, -h / 2, w, h);
+  if ($('fTajam').checked) {
+    var d = x.getImageData(0, 0, c.width, c.height), a = d.data, i, v, k = 1.35, off = 18;
+    for (i = 0; i < a.length; i += 4) {
+      v = (a[i] - 128) * k + 128 + off; a[i] = v < 0 ? 0 : v > 255 ? 255 : v;
+      v = (a[i + 1] - 128) * k + 128 + off; a[i + 1] = v < 0 ? 0 : v > 255 ? 255 : v;
+      v = (a[i + 2] - 128) * k + 128 + off; a[i + 2] = v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+    x.putImageData(d, 0, 0);
+  }
+  return c;
+}
+function renderFoto() {
+  var box = $('fPages'); box.innerHTML = '';
+  FOTO.pages.forEach(function (pg, i) {
+    var el = document.createElement('div'); el.className = 'fpage';
+    var c = olahHalaman(pg, 420); el.appendChild(c);
+    var bar = document.createElement('div'); bar.className = 'fbar';
+    bar.innerHTML = '<button type="button" data-a="putar" data-i="' + i + '">↻ Putar</button><button type="button" data-a="potong" data-i="' + i + '">✂ Potong</button><button type="button" class="del" data-a="hapus" data-i="' + i + '">Hapus</button>';
+    el.appendChild(bar);
+    if (pg.edit) {
+      var f = document.createElement('div'); f.className = 'fcrop';
+      f.innerHTML = [['t', 'Atas'], ['b', 'Bawah'], ['l', 'Kiri'], ['r', 'Kanan']].map(function (q) { return '<label>' + q[1] + ' ' + pg.crop[q[0]] + '%<input type="range" min="0" max="40" value="' + pg.crop[q[0]] + '" data-c="' + q[0] + '" data-i="' + i + '"></label>'; }).join('');
+      el.appendChild(f);
+    }
+    var cap = document.createElement('div'); cap.className = 'muted'; cap.style.fontSize = '11.5px'; cap.textContent = 'Halaman ' + (i + 1); el.appendChild(cap);
+    box.appendChild(el);
+  });
+  $('fInfo').textContent = FOTO.pages.length ? FOTO.pages.length + ' halaman. Tambah halaman lagi atau klik Selesai.' : 'Belum ada halaman. Klik "Foto halaman".';
+  $('fSelesai').disabled = !FOTO.pages.length;
+}
+$('fPages').addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-a]'); if (!b) return;
+  var i = +b.dataset.i, pg = FOTO.pages[i];
+  if (b.dataset.a === 'putar') pg.rot = (pg.rot + 90) % 360;
+  if (b.dataset.a === 'potong') pg.edit = !pg.edit;
+  if (b.dataset.a === 'hapus') FOTO.pages.splice(i, 1);
+  renderFoto();
+});
+var tCrop;
+$('fPages').addEventListener('input', function (e) {
+  var r = e.target.closest('input[data-c]'); if (!r) return;
+  FOTO.pages[+r.dataset.i].crop[r.dataset.c] = +r.value;
+  clearTimeout(tCrop); tCrop = setTimeout(renderFoto, 120);
+});
+$('fSelesai').onclick = function () {
+  var btn = this, T = FOTO_TARGET[FOTO.target]; if (!T || !FOTO.pages.length) return;
+  btn.disabled = true; btn.textContent = 'Membuat PDF…';
+  muatLib('jspdf').then(function () {
+    var buat = function (maxSisi, q) {
+      var doc = null;
+      FOTO.pages.forEach(function (pg) {
+        var c = olahHalaman(pg, maxSisi), land = c.width > c.height;
+        var W = land ? 297 : 210, H = land ? 210 : 297, m = 6;
+        if (!doc) doc = new window.jspdf.jsPDF({ orientation: land ? 'landscape' : 'portrait', unit: 'mm', format: 'a4', compress: true });
+        else doc.addPage('a4', land ? 'landscape' : 'portrait');
+        var r = Math.min((W - 2 * m) / c.width, (H - 2 * m) / c.height), w = c.width * r, h = c.height * r;
+        doc.addImage(c.toDataURL('image/jpeg', q), 'JPEG', (W - w) / 2, (H - h) / 2, w, h, undefined, 'FAST');
+      });
+      return doc.output('datauristring').split(',')[1];
+    };
+    var data = buat(1800, 0.72);
+    if (data.length * 0.75 > 1.4 * 1048576) data = buat(1400, 0.6);
+    if (data.length * 0.75 > 1.4 * 1048576) data = buat(1100, 0.5);
+    var kb = data.length * 0.75 / 1024;
+    if (kb > 4.8 * 1024) throw new Error('Hasil PDF terlalu besar. Kurangi jumlah halaman.');
+    T.set({ nama: T.nama + '-' + today() + '.pdf', mime: 'application/pdf', data: data, halaman: FOTO.pages.length, kb: kb });
+    $('mFoto').classList.add('hide'); FOTO.pages = [];
+    toast('Dokumen siap diunggah (' + fmt(kb, 0) + ' KB). Lanjutkan dengan tombol Simpan.', true);
+  }).catch(err).then(function () { btn.disabled = false; btn.textContent = 'Selesai, jadikan PDF'; });
+};
+
+/* ======================= dasbor pimpinan ======================= */
+var DS = { pw: '', data: null, waFilter: 'PERLU' };
+$('toDasbor').onclick = function () { if (DS.pw) return bukaDasbor(); $('dPw').value = ''; $('mDasbor').classList.remove('hide'); $('dPw').focus(); };
+$('dBatal').onclick = function () { $('mDasbor').classList.add('hide'); };
+$('dPw').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('dOk').click(); });
+$('dOk').onclick = function () {
+  var pw = $('dPw').value; if (!pw) { toast('Masukkan password'); return; }
+  var b = this; b.disabled = true; b.textContent = 'Memeriksa…';
+  call('dasborPimpinan', { password: pw }).then(function (d) {
+    DS.pw = pw; DS.data = d; $('mDasbor').classList.add('hide'); view('dasbor'); renderDasbor();
+  }).catch(err).then(function () { b.disabled = false; b.textContent = 'Buka dasbor'; });
+};
+$('dKeluar').onclick = function () { DS.pw = ''; DS.data = null; view('landing'); };
+$('dSegar').onclick = function () { bukaDasbor(); };
+function bukaDasbor() {
+  view('dasbor'); if (!DS.data) { $('dMuat').classList.remove('hide'); $('dIsi').classList.add('hide'); }
+  var b = $('dSegar'); b.disabled = true; b.textContent = 'Memuat…';
+  call('dasborPimpinan', { password: DS.pw }).then(function (d) { DS.data = d; renderDasbor(); })
+    .catch(function (e) { err(e); if (/password/i.test(e.message || '')) { DS.pw = ''; view('landing'); } })
+    .then(function () { b.disabled = false; b.textContent = 'Segarkan'; });
+}
+var WLABEL = { HIJAU: 'Hijau', KUNING: 'Kuning', MERAH: 'Merah' };
+function renderDasbor() {
+  var d = DS.data; if (!d) return;
+  $('dMuat').classList.add('hide'); $('dIsi').classList.remove('hide');
+  var t = d.total;
+  document.querySelectorAll('.dHari').forEach(function (x) { x.textContent = d.hariPengingat; });
+  $('dInfo').textContent = 'Data per ' + waktuID(d.dibuat);
+  $('dWarna').innerHTML = ['MERAH', 'KUNING', 'HIJAU'].map(function (w) { return '<span class="wchip w-' + w + '"><span class="wdot ' + w + '"></span>' + t[w.toLowerCase()] + ' BNNP ' + WLABEL[w].toLowerCase() + '</span>'; }).join('') +
+    '<span class="wchip" style="background:#EEF3FA;color:#3D5573">' + t.aktif + ' dari ' + t.bnnp + ' BNNP sudah input di aplikasi</span>';
+  var kpi = [['Total LKN', fmt(t.lkn), '#1677D2'], ['BB narkotika diterima', kg(t.terimaGram), '#00A9C7'], ['Sudah dimusnahkan', kg(t.musnahGram), '#16A34A'], ['Masih tersimpan', kg(t.sisaGram), '#7C3AED'],
+    ['Ekstasi diterima', fmt(t.butir) + ' butir', '#0EA5D0'], ['LKN lewat ' + d.hariPengingat + ' hari', fmt(t.tindak), '#FF4D4D'], ['Berkas belum diunggah', fmt(t.berkas) + ' LKN', '#F59E0B'], ['Angka perlu dicek', fmt(t.janggal), '#C62828']];
+  $('dKpi').innerHTML = kpi.map(function (k) { return '<div class="stat" style="--c:' + k[2] + '"><div class="v" style="font-size:22px">' + k[1] + '</div><div class="l">' + k[0] + '</div></div>'; }).join('');
+  var urut = { MERAH: 0, KUNING: 1, HIJAU: 2 };
+  var list = d.perBnnp.slice().sort(function (a, b) { return urut[a.warna] - urut[b.warna] || b.tindak - a.tindak || a.urut - b.urut; });
+  $('dsBody').innerHTML = list.map(function (b, i) {
+    return '<tr><td class="n" style="text-align:center;color:#5B7290">' + (i + 1) + '</td><td><span style="display:inline-flex;gap:8px;align-items:center"><span class="wdot ' + b.warna + '" title="' + WLABEL[b.warna] + '"></span><b>' + esc(b.bnnp) + '</b></span></td>' +
+      '<td class="n">' + b.lkn + '</td><td>' + (b.terakhir ? esc(tglID(b.terakhir)) + '<div class="muted" style="font-size:11.5px">' + esc(b.terakhirOleh) + '</div>' : '<span style="color:#C62828;font-weight:600">Belum pernah</span>') + '</td>' +
+      '<td class="n"' + (b.tindak ? ' style="color:#C62828;font-weight:700"' : '') + '>' + b.tindak + '</td><td class="n">' + b.lengkapi + '</td><td class="n">' + b.berkas + '</td><td class="n"' + (b.janggal ? ' style="color:#C62828;font-weight:700"' : '') + '>' + b.janggal + '</td>' +
+      '<td class="alasan">' + (b.alasan.length ? esc(b.alasan.join(' · ')) : '✓ Lengkap dan tepat waktu') + '</td></tr>';
+  }).join('');
+  $('dnTindak').textContent = d.tindak.length; $('dnBerkas').textContent = d.berkas.length; $('dnJanggal').textContent = d.janggal.length;
+  $('dTindak').innerHTML = d.tindak.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.bnnp) + '</td><td class="nomor">' + esc(x.nomor_lkn) + '</td><td class="n" style="color:#C62828;font-weight:700">' + x.hari + '</td><td>' + esc(x.sisa || '—') + '</td></tr>'; }).join('') || '<tr><td colspan="5" class="muted">Tidak ada.</td></tr>';
+  $('dBerkas').innerHTML = d.berkas.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.bnnp) + '</td><td class="nomor">' + esc(x.nomor_lkn) + '</td><td>' + esc(x.kurang) + '</td></tr>'; }).join('') || '<tr><td colspan="4" class="muted">Tidak ada.</td></tr>';
+  $('dJanggal').innerHTML = d.janggal.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.bnnp) + '</td><td class="nomor">' + esc(x.nomor_lkn) + '</td><td>' + esc(x.jenis) + '</td><td style="color:#B42318">' + esc(x.detail) + '</td></tr>'; }).join('') || '<tr><td colspan="5" class="muted">Tidak ada.</td></tr>';
+  $('dDibuat').textContent = 'Dasbor dihitung ' + waktuID(d.dibuat) + '. Data disegarkan otomatis paling lambat 10 menit setelah ada input baru.';
+  // laporan bulanan
+  if (!$('dlCak').options.length) {
+    $('dlCak').innerHTML = '<option value="">Nasional (seluruh BNNP)</option>' + d.perBnnp.map(function (b) { return '<option>' + esc(b.bnnp) + '</option>'; }).join('');
+    isiBulanTahun($('dlBulan'), $('dlTahun'));
+  }
+  renderWA();
+}
+$('dlOk').onclick = function () {
+  var b = this, cak = $('dlCak').value; b.disabled = true; b.textContent = 'Membuat PDF…';
+  call('laporanBulananPDF', { password: DS.pw, nasional: !cak, bnnp: cak, bulan: kodeBulan($('dlBulan'), $('dlTahun')) }).then(unduhBase64)
+    .catch(err).then(function () { b.disabled = false; b.textContent = 'Unduh PDF'; });
+};
+
+/* ---------- pengingat WA (jalur semi-otomatis: wa.me) ---------- */
+function tglHariIni() { return tglID(today()); }
+function pesanWA(b) {
+  var d = DS.data, nama = b.bnnp.replace(/^BNNP\s+/, 'BNNP '), url = 'https://laporanwasbb.github.io/';
+  var tindak = d.tindak.filter(function (x) { return x.bnnp === b.bnnp; }), janggal = d.janggal.filter(function (x) { return x.bnnp === b.bnnp; });
+  var L = ['Yth. Kepala Seksi Pengawasan Tahanan dan Barang Bukti ' + nama + ',', '', 'Ringkasan data barang bukti di aplikasi WasBB per ' + tglHariIni() + ':'];
+  if (!b.lkn) L.push('• Belum ada data barang bukti yang tercatat.');
+  else L.push('• LKN tercatat: ' + b.lkn);
+  if (!b.aktif) L.push('• Belum pernah ada input / pemutakhiran data melalui aplikasi.');
+  if (b.tindak) { L.push('• ' + b.tindak + ' LKN lewat ' + d.hariPengingat + ' hari belum diupdate status pemusnahannya:'); tindak.slice(0, 5).forEach(function (x) { L.push('   - ' + x.nomor_lkn + ' (' + x.hari + ' hari)'); }); if (tindak.length > 5) L.push('   - dan ' + (tindak.length - 5) + ' LKN lainnya'); }
+  if (b.lengkapi) L.push('• ' + b.lengkapi + ' LKN datanya perlu dilengkapi');
+  if (b.berkas) L.push('• ' + b.berkas + ' LKN berkas BA/TAP belum diunggah');
+  if (janggal.length) { L.push('• ' + janggal.length + ' angka perlu dicek kembali:'); janggal.slice(0, 3).forEach(function (x) { L.push('   - ' + x.nomor_lkn + ': ' + x.detail); }); }
+  if (b.warna === 'HIJAU') L.push('• Seluruh data sudah lengkap dan tepat waktu. Terima kasih.');
+  L.push('', 'Mohon segera dilengkapi melalui ' + url, 'Panduan: ' + url + 'panduan.pdf · Video: ' + url + 'tutorial.mp4', '', 'Terima kasih.', 'Direktorat Pengawasan Tahanan dan Barang Bukti BNN RI');
+  return L.join('\n');
+}
+function noWA(s) { s = String(s || '').replace(/[^\d]/g, ''); if (s.charAt(0) === '0') s = '62' + s.slice(1); return s; }
+function renderWA() {
+  var d = DS.data, f = DS.waFilter;
+  var opsi = [['PERLU', 'Perlu diingatkan'], ['SEMUA', 'Semua BNNP'], ['TANPA', 'Nomor belum diisi']];
+  $('waFilter').innerHTML = opsi.map(function (o) { return '<button class="chip' + (f === o[0] ? ' on' : '') + '" data-wf="' + o[0] + '">' + o[1] + '</button>'; }).join('');
+  var list = d.perBnnp.filter(function (b) { return f === 'SEMUA' || (f === 'PERLU' ? b.warna !== 'HIJAU' : !b.wa); });
+  $('waList').innerHTML = list.map(function (b) {
+    var msg = pesanWA(b), no = noWA(b.wa);
+    return '<div class="waitem" data-b="' + esc(b.bnnp) + '"><div><div style="display:flex;gap:8px;align-items:center"><span class="wdot ' + b.warna + '"></span><b>' + esc(b.bnnp) + '</b></div><pre>' + esc(msg) + '</pre></div>' +
+      '<div class="wact"><input class="waNo" inputmode="tel" placeholder="No. WA Kasi, mis. 0812…" value="' + esc(b.wa ? '0' + no.slice(2) : '') + '"><button class="btn sec waSimpan" type="button">Simpan nomor</button>' +
+      (no ? '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/' + no + '?text=' + encodeURIComponent(msg) + '">Kirim WA</a>' : '<button class="btn sec waSalin" type="button">Salin pesan</button>') + '</div></div>';
+  }).join('') || '<p class="muted">Tidak ada BNNP pada pilihan ini.</p>';
+}
+$('waFilter').addEventListener('click', function (e) { var c = e.target.closest('[data-wf]'); if (c) { DS.waFilter = c.dataset.wf; renderWA(); } });
+$('waList').addEventListener('click', function (e) {
+  var it = e.target.closest('.waitem'); if (!it) return;
+  var b = DS.data.perBnnp.filter(function (x) { return x.bnnp === it.dataset.b; })[0];
+  if (e.target.closest('.waSalin')) {
+    var txt = pesanWA(b);
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Pesan disalin. Tempel di WhatsApp.', true); }, function () { toast('Tidak bisa menyalin otomatis. Blok teks pesan lalu salin.'); });
+  }
+  if (e.target.closest('.waSimpan')) {
+    var btn = e.target.closest('.waSimpan'), val = it.querySelector('.waNo').value;
+    btn.disabled = true; btn.textContent = 'Menyimpan…';
+    call('simpanNomorWA', { password: DS.pw, bnnp: b.bnnp, nomor: val }).then(function (r) { b.wa = r.nomor; renderWA(); toast('Nomor WA ' + b.bnnp + ' tersimpan', true); })
+      .catch(err).then(function () { btn.disabled = false; btn.textContent = 'Simpan nomor'; });
+  }
+});
+
 </script>
 </body>
 </html>
-

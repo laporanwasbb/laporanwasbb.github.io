@@ -434,6 +434,7 @@ details.card summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-i
       <button class="nv" data-v="daftar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daftar LKN</button>
       <button class="nv" data-v="tindak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Tindak Lanjut<span class="nbadge kedip hide" id="navBadge">0</span></button>
       <div class="nvh">LAPORAN</div>
+      <button class="nv" id="navLapBB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Laporan Pengelolaan BB</button>
       <button class="nv" data-v="rekap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>Rekap Nasional</button>
     </nav>
     <div class="sidefoot"><button class="nv" id="ganti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Ganti BNNP</button><small>© 2026 · Direktorat Wastahti BNN RI</small></div>
@@ -569,7 +570,7 @@ details.card summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-i
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <input id="dCari" placeholder="Cari nomor LKN, penyidik, jenis BB…" aria-label="Cari LKN" style="width:280px;max-width:100%">
             <button class="btn sec" id="unduh">Unduh CSV</button>
-            <button class="btn sec" id="lapBulanBtn">Laporan bulanan (PDF)</button>
+            <button class="btn sec" id="lapBulanBtn">Laporan mingguan / bulanan (PDF)</button>
           </div>
         </div>
         <div class="chips" id="chips" role="group" aria-label="Filter status"></div>
@@ -748,9 +749,11 @@ details.card summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-i
 <!-- modal laporan bulanan (operator BNNP) -->
 <div id="mBulan" class="overlay hide" role="dialog" aria-modal="true" aria-labelledby="mBulanJ">
   <div class="modal">
-    <h2 id="mBulanJ">Laporan Bulanan (PDF)</h2>
-    <p class="muted" style="margin:0">Laporan resmi berkop BNN: penerimaan, pemusnahan, dan saldo barang bukti per akhir bulan, dengan kolom tanda tangan Kepala BNNP dan Kasi Wastahti.</p>
-    <div class="grid" style="grid-template-columns:1fr 1fr"><label>Bulan<select id="blBulan"></select></label><label>Tahun<select id="blTahun"></select></label></div>
+    <h2 id="mBulanJ">Laporan Pengelolaan Barang Bukti</h2>
+    <p class="muted" style="margin:0">Sesuai Pasal 28 Perka BNN No. 8 Tahun 2013: dibuat berkala, ditandatangani Kasi Pengawasan Tahanan dan Barang Bukti, dan dilaporkan kepada Kepala BNNP. Berisi penerimaan, pemusnahan, BB dibawa ke persidangan, saldo tersimpan, dan catatan pengawasan.</p>
+    <div class="rradio" role="radiogroup" aria-label="Jenis laporan"><label class="rad big"><input type="radio" name="blJenis" value="MINGGUAN" checked> Mingguan</label><label class="rad big"><input type="radio" name="blJenis" value="BULANAN"> Bulanan</label></div>
+    <div class="grid" id="blRentang" style="grid-template-columns:1fr 1fr"><label>Dari tanggal<input type="date" id="blMulai"></label><label>Sampai tanggal<input type="date" id="blAkhir"></label></div>
+    <div class="grid hide" id="blBulanWrap" style="grid-template-columns:1fr 1fr"><label>Bulan<select id="blBulan"></select></label><label>Tahun<select id="blTahun"></select></label></div>
     <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" id="blBatal">Batal</button><button class="btn pri" id="blOk">Unduh PDF</button></div>
   </div>
 </div>
@@ -789,9 +792,12 @@ details.card summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-i
       <details class="card dsec" id="dsBerkas"><summary>Berkas BA / TAP belum diunggah <span class="pill warn" id="dnBerkas">0</span></summary><div class="tbl" style="margin-top:12px"><table><thead><tr><th>No</th><th>BNNP</th><th>Nomor LKN</th><th>Belum diunggah</th></tr></thead><tbody id="dBerkas"></tbody></table></div></details>
       <details class="card dsec" id="dsJanggal"><summary>Angka perlu dicek <span class="pill bad" id="dnJanggal">0</span></summary><div class="tbl" style="margin-top:12px"><table><thead><tr><th>No</th><th>BNNP</th><th>Nomor LKN</th><th>Jenis</th><th>Catatan</th></tr></thead><tbody id="dJanggal"></tbody></table></div></details>
       <section class="card">
-        <h2>Laporan bulanan resmi (PDF)</h2>
+        <h2>Laporan pengelolaan barang bukti (PDF)</h2>
         <p class="muted" style="margin:4px 0 12px">Berkop BNN dan siap diparaf. Nasional: kolom tanda tangan Direktur Wastahti. Per BNNP: Kepala BNNP dan Kasi Wastahti.</p>
-        <div class="lapbar"><label>Cakupan<select id="dlCak"></select></label><label>Bulan<select id="dlBulan"></select></label><label>Tahun<select id="dlTahun"></select></label><button class="btn pri" id="dlOk">Unduh PDF</button></div>
+        <div class="lapbar"><label>Cakupan<select id="dlCak"></select></label><label>Jenis<select id="dlJenis"><option value="BULANAN">Bulanan</option><option value="MINGGUAN">Mingguan</option></select></label>
+          <span class="lapbar" id="dlBulanWrap"><label>Bulan<select id="dlBulan"></select></label><label>Tahun<select id="dlTahun"></select></label></span>
+          <span class="lapbar hide" id="dlRentang"><label>Dari tanggal<input type="date" id="dlMulai"></label><label>Sampai tanggal<input type="date" id="dlAkhir"></label></span>
+          <button class="btn pri" id="dlOk">Unduh PDF</button></div>
       </section>
       <section class="card">
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-end"><div><h2>Pengingat WA hari Senin</h2><p class="muted" style="margin:4px 0 0">Pesan sudah tersusun per BNNP. Klik <b>Kirim WA</b>, WhatsApp terbuka dengan pesan siap kirim, lalu tekan kirim. Isi nomor WA Kasi Wastahti sekali, otomatis tersimpan.</p></div>
@@ -2051,11 +2057,18 @@ function unduhBase64(r) {
 }
 
 /* ======================= laporan bulanan (operator BNNP) ======================= */
-$('lapBulanBtn').onclick = function () { isiBulanTahun($('blBulan'), $('blTahun')); $('mBulan').classList.remove('hide'); };
+function mingguLalu() { var d = new Date(); d.setHours(12); var dow = (d.getDay() + 6) % 7; var senin = new Date(d); senin.setDate(d.getDate() - dow - 7); var minggu = new Date(senin); minggu.setDate(senin.getDate() + 6); var f = function (x) { x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); }; return [f(senin), f(minggu)]; }
+function jenisLap() { return document.querySelector('input[name=blJenis]:checked').value; }
+function segarJenisLap() { var m = jenisLap() === 'MINGGUAN'; $('blRentang').classList.toggle('hide', !m); $('blBulanWrap').classList.toggle('hide', m); }
+document.querySelectorAll('input[name=blJenis]').forEach(function (r) { r.onchange = segarJenisLap; });
+function bukaLapBB() { tutupSide(); isiBulanTahun($('blBulan'), $('blTahun')); var w = mingguLalu(); $('blMulai').value = w[0]; $('blAkhir').value = w[1]; segarJenisLap(); segarTgl(); $('mBulan').classList.remove('hide'); }
+$('lapBulanBtn').onclick = bukaLapBB; $('navLapBB').onclick = bukaLapBB;
 $('blBatal').onclick = function () { $('mBulan').classList.add('hide'); };
 $('blOk').onclick = function () {
   var b = this; b.disabled = true; b.textContent = 'Membuat PDF…';
-  call('laporanBulananPDF', auth({ bulan: kodeBulan($('blBulan'), $('blTahun')) })).then(function (r) { $('mBulan').classList.add('hide'); unduhBase64(r); })
+  var j = jenisLap();
+  if (j === 'MINGGUAN' && (!$('blMulai').value || !$('blAkhir').value)) { toast('Isi rentang tanggal laporan'); b.disabled = false; b.textContent = 'Unduh PDF'; return; }
+  call('laporanPeriodePDF', auth({ jenis: j, bulan: kodeBulan($('blBulan'), $('blTahun')), mulai: $('blMulai').value, akhir: $('blAkhir').value })).then(function (r) { $('mBulan').classList.add('hide'); unduhBase64(r); })
     .catch(err).then(function () { b.disabled = false; b.textContent = 'Unduh PDF'; });
 };
 
@@ -2227,13 +2240,14 @@ function renderDasbor() {
   // laporan bulanan
   if (!$('dlCak').options.length) {
     $('dlCak').innerHTML = '<option value="">Nasional (seluruh BNNP)</option>' + d.perBnnp.map(function (b) { return '<option>' + esc(b.bnnp) + '</option>'; }).join('');
-    isiBulanTahun($('dlBulan'), $('dlTahun'));
+    isiBulanTahun($('dlBulan'), $('dlTahun')); var w = mingguLalu(); $('dlMulai').value = w[0]; $('dlAkhir').value = w[1];
   }
   renderWA();
 }
+$('dlJenis').onchange = function () { var m = this.value === 'MINGGUAN'; $('dlRentang').classList.toggle('hide', !m); $('dlBulanWrap').classList.toggle('hide', m); };
 $('dlOk').onclick = function () {
   var b = this, cak = $('dlCak').value; b.disabled = true; b.textContent = 'Membuat PDF…';
-  call('laporanBulananPDF', { password: DS.pw, nasional: !cak, bnnp: cak, bulan: kodeBulan($('dlBulan'), $('dlTahun')) }).then(unduhBase64)
+  call('laporanPeriodePDF', { password: DS.pw, nasional: !cak, bnnp: cak, jenis: $('dlJenis').value, bulan: kodeBulan($('dlBulan'), $('dlTahun')), mulai: $('dlMulai').value, akhir: $('dlAkhir').value }).then(unduhBase64)
     .catch(err).then(function () { b.disabled = false; b.textContent = 'Unduh PDF'; });
 };
 

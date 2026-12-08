@@ -770,7 +770,10 @@ $('lanjut').onclick = function () {
   $('mNama').value = store('wasbb_operator'); $('mKode').value = ''; $('mOk').click();
 };
 /* ---------- panduan: video & PDF ---------- */
-function urlPanduan(k) { return (S.boot && S.boot.panduan && S.boot.panduan[k]) || ''; }
+function urlPanduan(k) {
+  if (/\.github\.io$/.test(location.hostname)) return k === 'video' ? 'tutorial.mp4' : 'panduan.pdf';
+  return (S.boot && S.boot.panduan && S.boot.panduan[k]) || '';
+}
 $('pdVideo').onclick = function () {
   var u = urlPanduan('video');
   if (!u) { toast('Video panduan belum dipasang.'); return; }
